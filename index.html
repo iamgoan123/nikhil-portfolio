@@ -168,13 +168,13 @@ section{position:relative;z-index:1}
 
 footer{margin-top:50px;padding:22px 0;border-top:1px solid rgba(255,255,255,.05);text-align:center;color:rgba(255,255,255,.2);font-size:11.5px}
 
-.hero{padding-top:90px}
+.hero{padding-top:80px}
 .sm-kicker{font-size:12px;color:#818cf8;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
 .sm-mega{font-size:clamp(40px,7vw,92px);font-weight:900;line-height:1;letter-spacing:-2.5px;margin-bottom:18px;background:linear-gradient(135deg,#fff 0%,#a5b4fc 45%,#6366f1 100%);background-size:200% 200%;animation:gshift 6s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sm-sub{font-size:clamp(14px,1.8vw,19px);color:rgba(255,255,255,.6);max-width:760px;line-height:1.6;margin:0 auto 26px}
 .sm-sub b{color:#a5b4fc;font-weight:600}
-.hero h1.sm-h1{font-size:clamp(22px,2.8vw,34px);margin-bottom:12px}
-.hero{min-height:auto;padding-bottom:70px}
+.hero h1.sm-h1{font-size:clamp(44px,8vw,88px);margin:6px 0 16px;letter-spacing:-3px}
+.recent-section{padding:20px 24px 30px;display:flex;justify-content:center;text-align:center}.container-wide{max-width:880px;width:100%}
 .dancer{font-size:44px}
 .promo-top{flex-wrap:nowrap}
 
@@ -224,7 +224,48 @@ abbr[title]{text-decoration:underline dotted rgba(129,140,248,.6);cursor:help}
   .container{padding:0 18px}
   .side-anim{display:none}
 }
-</style>
+@media(max-width:768px){
+  .hero{padding:84px 16px 56px}
+  .recent-section{padding:10px 16px 20px}
+  .hero h1.sm-h1{font-size:48px;letter-spacing:-2px}
+  .hero p{font-size:15px}
+  .sm-mega{font-size:clamp(34px,11.5vw,56px);letter-spacing:-1.5px}
+  .sm-box{padding:16px}
+  .sm-box p{font-size:13.5px}
+  .sm-box ul{font-size:13px}
+  .btn-row{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+  .btn-primary,.btn-secondary,.btn-posts{text-align:center;justify-content:center}
+  .ring1,.ring2{display:none}
+  .scroll-hint{display:none}
+  .promo-card{padding:18px}
+  .promo-card h2{font-size:22px}
+  .about-section,.exp-section,.proj-section,.test-section,.recog-section,.skills-section,.gloss-section{padding-left:16px;padding-right:16px}
+  .exp-period{font-size:11px}
+  .gloss-grid div{font-size:13.5px}
+}
+.nav-toggle{display:none;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:10px;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.nav-toggle span{display:block;width:20px;height:2px;background:#a5b4fc;border-radius:2px;transition:all .3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  nav.menu-open{background:rgba(10,10,15,.97)}
+  .nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.97);border-bottom:1px solid rgba(255,255,255,.08);padding:8px 18px 18px}
+  .nav-links.open a{font-size:13px;padding:14px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-links.open a::after{display:none}
+  .nav-links.open .nav-posts-btn{margin-top:14px;width:auto;border-bottom:1px solid rgba(99,102,241,.25);padding:12px 20px;justify-content:center}
+  .btn-primary,.btn-secondary,.btn-posts{min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+  .sm-link,.proj-link,.contact-btn{min-height:44px;display:inline-flex;align-items:center}
+  .skill-pill{padding:9px 14px}
+  .exp-card{padding:18px 16px}
+  .exp-card ul{padding-left:18px;font-size:13.5px}
+  .proj-card{padding:18px 16px}
+  .test-card,.recog-card{padding:18px 16px}
+  .about-section,.exp-section,.proj-section,.test-section,.recog-section,.skills-section{padding-top:36px;padding-bottom:30px}
+  .stats-grid{gap:10px}
+  .contact-btn{justify-content:center;width:100%;max-width:320px}
+}</style>
 </head>
 <body>
 
@@ -232,8 +273,10 @@ abbr[title]{text-decoration:underline dotted rgba(129,140,248,.6);cursor:help}
 
 <nav id="navbar">
   <a href="#hero" class="logo"><span>N</span><span>D</span><span>.</span></a>
-  <div class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
     <a href="#hero" data-section="hero">Home</a>
+    <a href="#recent" data-section="recent">Recent Work</a>
     <a href="#about" data-section="about">About</a>
     <a href="#experience" data-section="experience">Work</a>
     <a href="#projects" data-section="projects">Projects</a>
@@ -257,7 +300,27 @@ abbr[title]{text-decoration:underline dotted rgba(129,140,248,.6);cursor:help}
   <div class="reveal" style="transition-delay:.15s">
     <div class="status-badge"><span class="status-dot"></span>Available for opportunities</div>
   </div>
-  <div class="reveal" style="transition-delay:.25s">
+  <div class="reveal" style="transition-delay:.3s">
+    <h1 class="sm-h1">Hi, I'm <span class="gradient">Nikhil</span></h1>
+  </div>
+  <div class="reveal" style="transition-delay:.5s">
+    <p>I architect the <span class="hl">Source of Truth</span> for global e-commerce brands, turning messy data into clear, profitable decisions.</p>
+  </div>
+  <div class="reveal btn-row" style="transition-delay:.65s">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-secondary">Get In Touch</a>
+    <a href="https://www.linkedin.com/in/nikhildeshpande1305/" target="_blank" rel="noopener noreferrer" class="btn-posts">
+      LinkedIn Posts
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+    </a>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div></div></div>
+</section>
+
+<!-- RECENT WORK -->
+<section class="recent-section" id="recent">
+  <div class="container-wide">
+  <div class="reveal" style="transition-delay:.1s">
     <div class="sm-kicker">Recent Work</div>
     <div class="sm-mega">Supermetrics</div>
     <div class="sm-two">
@@ -274,23 +337,8 @@ abbr[title]{text-decoration:underline dotted rgba(129,140,248,.6);cursor:help}
         <a class="sm-link" href="https://supermetrics.com/products/supermetrics-studio" target="_blank" rel="noopener noreferrer">Learn more about Supermetrics Studio &#8599;</a>
       </div>
     </div>
-    <div class="sm-gloss"><b>SM</b> Supermetrics · <b>CRM</b> Customer Relationship Management · <b>GA4</b> Google Analytics 4 · <b>GTM</b> Google Tag Manager · <b>UTM</b> Urchin Tracking Module · <b>CAPI</b> Conversions API · <b>API</b> Application Programming Interface</div>
   </div>
-  <div class="reveal" style="transition-delay:.3s">
-    <h1 class="sm-h1">Hi, I'm <span class="gradient">Nikhil</span></h1>
   </div>
-  <div class="reveal" style="transition-delay:.5s">
-    <p>I architect the <span class="hl">Source of Truth</span> for global e-commerce brands, turning messy data into clear, profitable decisions.</p>
-  </div>
-  <div class="reveal btn-row" style="transition-delay:.65s">
-    <a href="#projects" class="btn-primary">View Projects</a>
-    <a href="#contact" class="btn-secondary">Get In Touch</a>
-    <a href="https://www.linkedin.com/in/nikhildeshpande1305/" target="_blank" rel="noopener noreferrer" class="btn-posts">
-      LinkedIn Posts
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-    </a>
-  </div>
-  <div class="scroll-hint"><span>Scroll</span><div></div></div>
 </section>
 
 <!-- PROMOTION -->
@@ -480,6 +528,13 @@ abbr[title]{text-decoration:underline dotted rgba(129,140,248,.6);cursor:help}
   const secs=Array.from(links).map(a=>({id:a.dataset.section,el:document.getElementById(a.dataset.section)})).filter(s=>s.el);
   window.addEventListener('scroll',()=>{const y=window.scrollY;nav.classList.toggle('scrolled',y>50);let cur='hero';secs.forEach(s=>{if(y>=s.el.offsetTop-220)cur=s.id});links.forEach(a=>{a.classList.toggle('active',a.dataset.section===cur)})},{passive:true});
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('navToggle'),l=document.getElementById('navLinks'),n=document.getElementById('navbar');if(!b||!l)return;
+function set(o){b.classList.toggle('open',o);l.classList.toggle('open',o);n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!l.classList.contains('open'))});
+l.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>768)set(false)});})();
 </script>
 </body>
 </html>
